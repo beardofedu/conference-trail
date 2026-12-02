@@ -1,0 +1,32 @@
+name: Trail tombstone
+description: Leave a public, maintainer-reviewed marker along the Conference Trail.
+title: "[tombstone] Conference Trail"
+labels: ["trail-tombstone"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Do not include private names or company information.
+        A maintainer reviews submissions before adding the `approved-community` label.
+        Keep it humorous, non-graphic, and kind. Leave the field headings unchanged.
+  - type: input
+    id: trail-name
+    attributes:
+      label: Trail name
+      description: Public nickname, 1–24 characters.
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Keep the landmark ID supplied by the game (for example baker, vegas, chicago, or miami).
+    validations:
+      required: true
+  - type: input
+    id: epitaph
+    attributes:
+      label: Epitaph
+      description: 1–160 characters. Plain text, not Markdown.
+    validations:
+      required: true

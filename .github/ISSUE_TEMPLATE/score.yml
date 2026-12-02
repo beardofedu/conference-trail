@@ -1,0 +1,37 @@
+name: Trail score
+description: Submit an honor-system score for maintainer review.
+title: "[score] Conference Trail"
+labels: ["trail-score"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Scores are honor-system and cannot be verified by this static game.
+        A maintainer must add `approved-community` before a score appears.
+        Submit completed expeditions only. Keep the field headings unchanged.
+  - type: input
+    id: trail-name
+    attributes:
+      label: Trail name
+      description: Public nickname, 1–24 characters. No personal information required.
+    validations:
+      required: true
+  - type: dropdown
+    id: destination
+    attributes:
+      label: Destination
+      options:
+        - nyc
+        - boston
+        - dc
+        - atlanta
+        - miami
+    validations:
+      required: true
+  - type: input
+    id: score
+    attributes:
+      label: Score
+      description: Whole-number final score from a completed run (maximum 1000000).
+    validations:
+      required: true
