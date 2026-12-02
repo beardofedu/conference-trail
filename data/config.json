@@ -1,0 +1,27 @@
+{
+  "roles": [
+    {"id":"advocate","name":"Developer Advocate","defaultName":"Alex","perk":"Every booth earns +4 scans.","flaw":"Explains things until everyone's coffee runs low."},
+    {"id":"engineer","name":"Solutions Engineer","defaultName":"Sam","perk":"Repairs restore 15 extra laptop condition.","flaw":"Demos drain 2 extra battery each travel turn."},
+    {"id":"sales","name":"Sales rep","defaultName":"Jordan","perk":"Swag trades earn an extra $35.","flaw":"Spends $8 per travel turn on 'relationship building'."},
+    {"id":"intern","name":"Intern","defaultName":"Casey","perk":"Finds 2 extra coffees per travel turn.","flaw":"Takes 2 extra damage whenever the trail hurts."}
+  ],
+  "vehicles": [
+    {"id":"rental","name":"Rental car","tag":"THE SENSIBLE MISTAKE","cost":150,"speed":145,"expense":48,"battery":5,"wear":1,"description":"Balanced speed and costs. The insurance is mostly emotional."},
+    {"id":"tesla","name":"Tesla","tag":"CHARGING IS A LIFESTYLE","cost":350,"speed":175,"expense":28,"battery":12,"wear":1,"description":"Fast, cheap miles. Your phone is now the car key."},
+    {"id":"rv","name":"RV","tag":"REMOTE WORK, LITERALLY","cost":250,"speed":125,"expense":65,"battery":2,"wear":0,"description":"Gentler on people and devices. Less gentle on fuel budgets."},
+    {"id":"bus","name":"Bus","tag":"NETWORKING, INVOLUNTARILY","cost":40,"speed":110,"expense":25,"battery":4,"wear":3,"description":"Budget-friendly. Every seat is an open-plan office."}
+  ],
+  "paces": [
+    {"id":"hustle","name":"Hustle Culture","speed":1.35,"coffee":15,"damage":5,"morale":-4,"description":"35% faster. More coffee, less health. Your LinkedIn will love this."},
+    {"id":"sustainable","name":"Sustainable","speed":1,"coffee":10,"damage":1,"morale":0,"description":"A realistic pace. Radical, we know."},
+    {"id":"ooo","name":"OOO","speed":0.8,"coffee":6,"damage":0,"morale":4,"description":"20% slower. Healthier boundaries. Deadlines still exist."}
+  ],
+  "expo": [
+    {"id":"cloud","hotel":"Venetian","name":"Cloud of Unclear Value","pitch":"One dashboard to replace your seventeen dashboards.","scans":20,"swag":2,"voice":12},
+    {"id":"ai","hotel":"Venetian","name":"AI for Your AI","pitch":"Now with 40% more agents than employees.","scans":26,"swag":1,"voice":20},
+    {"id":"database","hotel":"Caesars Forum","name":"Yet Another Database","pitch":"It's Postgres. The sticker is different.","scans":24,"swag":3,"voice":15},
+    {"id":"security","hotel":"Caesars Forum","name":"Zero Trust, Maximum Tote","pitch":"We don't trust you. Have a tote bag.","scans":18,"swag":5,"voice":12},
+    {"id":"serverless","hotel":"Mandalay Bay","name":"Serverless, Somehow","pitch":"The servers are someone else's emotional problem.","scans":30,"swag":2,"voice":18},
+    {"id":"socks","hotel":"Mandalay Bay","name":"Observability Sock Exchange","pitch":"Finally, full-stack visibility below the ankle.","scans":22,"swag":4,"voice":14}
+  ]
+}

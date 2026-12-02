@@ -1,0 +1,13 @@
+{
+  "name": "the-conference-trail",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:browser": "playwright test",
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0-alpha-2026-11-25"
+  }
+}

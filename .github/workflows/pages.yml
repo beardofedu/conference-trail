@@ -1,0 +1,80 @@
+name: Publish Conference Trail
+
+on:
+  push:
+    branches: [main]
+  issues:
+    types: [opened, edited, labeled, unlabeled, closed, reopened, deleted]
+  workflow_dispatch:
+
+# Serialize publishing and deployment so an older data snapshot cannot overtake a new one.
+concurrency:
+  group: conference-trail-publishing
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  community:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check publishing rules
+        run: node --test test/community.test.js
+      - name: Compile approved, open issues
+        run: node scripts/compile-community.js
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Persist community snapshot
+        run: |
+          if ! git diff --quiet -- data/community.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/community.json
+            git commit -m "Update approved trail community records"
+            git push origin HEAD:main
+          fi
+
+  build:
+    needs: community
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Assemble static site
+        run: |
+          mkdir _site
+          cp index.html styles.css icon.svg _site/
+          cp -R js data _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
